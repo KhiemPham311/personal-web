@@ -1,0 +1,45 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../lib/url";
+---
+
+<Base title="Contact · Pham Gia Khiem" description="Open to freelance work, collaborations and client shoots in Prague.">
+  <section class="wrap stack intro" style="gap: 28px; padding-bottom: 72px">
+    <p class="label">Contact</p>
+    <h1 class="display">Let’s make <em class="accent">something</em> together.</h1>
+    <p class="lead" style="max-width: 640px">
+      I’m open to freelance work, collaborations and first client shoots in Prague. Write a few lines about your project and
+      I’ll get back to you.
+    </p>
+    <div class="mail-row">
+      <a class="h2 link" href={`mailto:${site.email}`}>{site.email}</a>
+      <a class="btn" href={`mailto:${site.email}`}>Write an email</a>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-bottom: var(--section)">
+    <div class="cols rule">
+      <div class="stack" style="gap: 14px">
+        <p class="label">Elsewhere</p>
+        <ul>
+          {site.socials.map((s) => (
+            <li><a class="h3" href={s.href} target="_blank" rel="noopener">{s.label}</a></li>
+          ))}
+        </ul>
+      </div>
+      <div class="stack" style="gap: 14px">
+        <p class="label">Good to include</p>
+        <ul>
+          <li>What you need: an app design, a website, photos or video</li>
+          <li>Your timeline</li>
+          <li>A rough budget, if you have one</li>
+        </ul>
+      </div>
+      <div class="stack" style="gap: 14px">
+        <p class="label">Based in</p>
+        <p class="h3">Prague, Czech Republic</p>
+        <p class="body">Freelance projects and client shoots, alongside my studies until January 2027.</p>
+      </div>
+    </div>
+  </section>
+</Base>

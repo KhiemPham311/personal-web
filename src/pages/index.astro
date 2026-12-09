@@ -1,0 +1,95 @@
+---
+import Base from "../layouts/Base.astro";
+import { u } from "../lib/url";
+import { getProjects, pad } from "../lib/projects";
+
+const projects = await getProjects();
+const strip = [
+  { src: "/images/umbrella.jpg", alt: "A woman with a pink umbrella crosses a rainy street under an arched bridge", caption: "Fig. 02 — Rain" },
+  { src: "/images/ska.jpg", alt: "A man sits behind a café window under a glowing SKA sign", caption: "Fig. 03 — Neon" },
+  { src: "/images/tram-stop.jpg", alt: "People step off a red and white tram onto the pavement", caption: "Fig. 04 — Rush hour" },
+];
+---
+
+<Base
+  title="Pham Gia Khiem · Designer, photographer, filmmaker"
+  description="Khiem designs interfaces, photographs Prague after dark and makes short films."
+>
+  <section class="wrap stack intro">
+    <div class="row-between">
+      <p class="label">Designer · Photographer · Filmmaker</p>
+      <p class="label">Prague, CZ — 50.08° N, 14.43° E</p>
+    </div>
+    <h1 class="display intro__title">
+      Khiem designs interfaces, photographs the city <em class="accent">after dark</em> and cuts films about the in-between.
+    </h1>
+    <div class="intro__row">
+      <p class="lead intro__lead">
+        I’m a designer and informatics student at VŠE. Right now I’m building Ownhour, my bachelor’s thesis, and taking on my
+        first client work in Prague.
+      </p>
+      <div class="btns">
+        <a class="btn" href={u("/contact")}>Get in touch</a>
+        <a class="btn btn--ghost" href={u("/work")}>See work</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap wrap--wide">
+    <figure class="figure reveal">
+      <img class="img feature__img" src={u("/images/theatre-tram.jpg")} alt="A red tram blurs past a lit historic building at night" fetchpriority="high" />
+      <figcaption class="row-between">
+        <span class="label">Fig. 01 — Prague, after dark</span>
+        <span class="label">Shot by Khiem</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap section stack" style="gap: 32px">
+    <div class="row-between">
+      <h2 class="h2">Selected <em class="accent">work</em></h2>
+      <p class="label">Index ({pad(projects.length)})</p>
+    </div>
+    <ul class="index">
+      {projects.map((p) => (
+        <li class="index__item">
+          <a href={u(`/work/${p.id}`)}>
+            <span class="label">{pad(p.data.order)}</span>
+            <span class="h3 index__title">{p.data.title}</span>
+            <span class="label index__cat">{p.data.category}</span>
+            <span class="label index__year">{p.data.year}</span>
+            <img class="img index__thumb" src={u(p.data.cover)} alt="" loading="lazy" />
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div><a class="btn btn--ghost" href={u("/work")}>All projects</a></div>
+  </section>
+
+  <section class="wrap split reveal" style="padding-bottom: var(--section)">
+    <p class="label">About</p>
+    <div class="stack" style="gap: 28px">
+      <h2 class="h2">
+        I like projects where I do the whole thing: understand the problem, <em class="accent">design it, build it</em> and film
+        the story of it.
+      </h2>
+      <p class="body" style="max-width: 560px">
+        School taught me the informatics side. The camera taught me patience and framing. Most of my work sits somewhere
+        between the two.
+      </p>
+      <a class="label link" style="color: var(--paper); align-self: flex-start" href={u("/about")}>More about me</a>
+    </div>
+  </section>
+
+  <section class="wrap stack" style="gap: 40px; padding-bottom: var(--section)">
+    <div class="strip">
+      {strip.map((s) => (
+        <figure class="figure reveal">
+          <img class="img" src={u(s.src)} alt={s.alt} loading="lazy" />
+          <figcaption class="label">{s.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <a class="label link" style="color: var(--paper); align-self: flex-start" href={u("/gallery")}>Open the gallery</a>
+  </section>
+</Base>

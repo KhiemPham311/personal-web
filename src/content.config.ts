@@ -1,0 +1,22 @@
+import { defineCollection, z } from "astro:content";
+import { glob } from "astro/loaders";
+
+// One Markdown file in src/content/projects = one project on the site.
+const projects = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/projects" }),
+  schema: z.object({
+    title: z.string(),
+    order: z.number(),
+    category: z.string(),
+    year: z.string(),
+    summary: z.string(),
+    role: z.string(),
+    tools: z.string(),
+    cover: z.string(),
+    coverAlt: z.string(),
+    images: z.array(z.object({ src: z.string(), alt: z.string() })).default([]),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { projects };

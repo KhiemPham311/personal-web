@@ -1,0 +1,37 @@
+---
+import Base from "../../layouts/Base.astro";
+import { u } from "../../lib/url";
+import { getProjects, pad } from "../../lib/projects";
+
+const projects = await getProjects();
+---
+
+<Base title="Work · Pham Gia Khiem" description="Selected work and experiments: UX/UI design, websites, street photography and video.">
+  <section class="wrap stack intro" style="gap: 28px">
+    <p class="label">Work — Index ({pad(projects.length)})</p>
+    <h1 class="display">Selected work <em class="accent">& experiments</em></h1>
+    <p class="lead" style="max-width: 640px">
+      UX research, websites, street photography and video. Some started as school projects, some as personal experiments.
+      All of them taught me something.
+    </p>
+  </section>
+
+  <section class="wrap" style="padding-top: 32px; padding-bottom: var(--section)">
+    <div class="work-grid">
+      {projects.map((p) => (
+        <a class="card reveal" href={u(`/work/${p.id}`)}>
+          <div class="card__media">
+            <img class="img" src={u(p.data.cover)} alt={p.data.coverAlt} loading="lazy" />
+          </div>
+          <div class="card__meta">
+            <span class="label">{pad(p.data.order)}</span>
+            <span class="label">{p.data.category}</span>
+            <span class="label">{p.data.year}</span>
+          </div>
+          <h2 class="h3 card__title">{p.data.title}</h2>
+          <p class="body card__summary">{p.data.summary}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

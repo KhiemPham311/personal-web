@@ -1,0 +1,41 @@
+---
+import Base from "../layouts/Base.astro";
+import { u } from "../lib/url";
+import { gallery } from "../data/gallery";
+---
+
+<Base title="Gallery · Pham Gia Khiem" description="Prague after dark: street photography by Pham Gia Khiem.">
+  <section class="wrap stack intro" style="gap: 28px">
+    <p class="label">Gallery — {gallery.length} frames</p>
+    <h1 class="display">Prague, <em class="accent">after dark.</em></h1>
+    <p class="lead" style="max-width: 600px">Street photos from evening walks around the city. Click any frame to see it larger.</p>
+  </section>
+
+  <section class="wrap" style="padding-bottom: var(--section)">
+    <div class="masonry">
+      {gallery.map((g) => (
+        <button type="button" data-full={u(g.src)} data-alt={g.alt} aria-label={`Open photo: ${g.alt}`}>
+          <img class="img" src={u(g.src)} alt={g.alt} loading="lazy" />
+        </button>
+      ))}
+    </div>
+  </section>
+
+  <dialog class="lightbox" aria-label="Photo">
+    <img src="" alt="" />
+  </dialog>
+
+  <script>
+    const dialog = document.querySelector<HTMLDialogElement>(".lightbox");
+    const big = dialog?.querySelector("img");
+    document.querySelectorAll<HTMLButtonElement>(".masonry button").forEach((b) => {
+      b.addEventListener("click", () => {
+        if (!dialog || !big) return;
+        big.src = b.dataset.full ?? "";
+        big.alt = b.dataset.alt ?? "";
+        dialog.showModal();
+      });
+    });
+    dialog?.addEventListener("click", () => dialog.close());
+  </script>
+</Base>

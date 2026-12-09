@@ -1,0 +1,12 @@
+---
+import Base from "../layouts/Base.astro";
+import { u } from "../lib/url";
+---
+
+<Base title="Page not found · Pham Gia Khiem" description="This page doesn’t exist.">
+  <section class="wrap stack intro" style="gap: 28px; padding-bottom: var(--section)">
+    <p class="label">Error 404</p>
+    <h1 class="display">Wrong turn. <em class="accent">Nothing here.</em></h1>
+    <div class="btns"><a class="btn" href={u("/")}>Back home</a></div>
+  </section>
+</Base>

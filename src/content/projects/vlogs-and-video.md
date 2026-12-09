@@ -1,0 +1,28 @@
+---
+title: Vlogs & cinematic video
+order: 4
+category: Video
+year: Ongoing
+summary: Cinematic vlogs for my YouTube channel, shot, cut and graded by me.
+role: Shooting, editing, colour grading
+tools: Sony a7C II, DJI Mic Mini, DaVinci Resolve
+cover: /images/resolve.jpg
+coverAlt: A vlog edit open in DaVinci Resolve on a laptop in a café
+images:
+  - src: /images/cafe.jpg
+    alt: Warm hanging lights over a busy café bar at night
+  - src: /images/ska.jpg
+    alt: A man sits behind a café window under a glowing SKA sign
+---
+
+## What I make
+
+Short cinematic vlogs about studying, the city and the small routines in between. I plan the shots, record the sound and do the whole edit myself.
+
+## Workflow
+
+I shoot in S-Log3 on a Sony a7C II and grade in DaVinci Resolve on a MacBook. Audio comes from a DJI Mic Mini.
+
+## What’s next
+
+I’m starting to take on my first client shoots in Prague: short brand videos, events and social content. You can watch the vlogs on [my YouTube channel](https://www.youtube.com/@PhamGK311).

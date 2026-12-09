@@ -1,0 +1,76 @@
+---
+import Base from "../layouts/Base.astro";
+import { u } from "../lib/url";
+
+const disciplines = [
+  ["01", "Product & UX design", "Research, user flows and clickable prototypes in Figma. I like testing ideas with real people before I polish them."],
+  ["02", "Websites", "Fast sites that you can edit yourself, with a CMS when the content changes often."],
+  ["03", "Photo & video", "Street photography, vlogs and short brand videos. Shot on a Sony a7C II, graded in DaVinci Resolve."],
+];
+const now = [
+  "Finishing my bachelor’s thesis at VŠE",
+  "Building the new Restaurace Lotus website",
+  "Getting to know my new Sony a7C II",
+];
+const tools = ["Figma", "FigJam", "Framer", "Astro", "DaVinci Resolve", "Sony a7C II", "DJI Mic Mini", "iOS Shortcuts"];
+---
+
+<Base title="About · Pham Gia Khiem" description="Designer by study, photographer by habit. Based in Prague." image="/images/portrait.jpg">
+  <section class="wrap stack intro" style="gap: 28px">
+    <p class="label">About</p>
+    <h1 class="display" style="max-width: 960px">Hi, I’m Khiem. Designer by study, <em class="accent">photographer by habit.</em></h1>
+  </section>
+
+  <section class="wrap about-split" style="padding-top: 24px; padding-bottom: 96px">
+    <img class="img reveal" src={u("/images/portrait.jpg")} alt="Khiem at night under a street lamp, looking up" />
+    <div class="stack" style="gap: 20px">
+      <p class="lead">
+        I’m a designer and creator based in Prague. I study Applied Informatics at the Faculty of Informatics and Statistics at
+        VŠE and finish my bachelor’s in January 2027.
+      </p>
+      <p class="body">Design, photography and video feel like the same habit to me: noticing what matters and cutting everything else.</p>
+      <p class="body">
+        My bachelor’s thesis is Ownhour, an iPhone app that helps people use their phone more on purpose. Next to school I’m
+        building a new website for Restaurace Lotus and starting to shoot video for clients.
+      </p>
+      <p class="body">After the bachelor’s I want to take on paid work for a while, then continue with a master’s from September 2027.</p>
+      <p class="label">Fig. — Somewhere in Prague, late</p>
+    </div>
+  </section>
+
+  <section class="wrap stack" style="gap: 64px; padding-bottom: var(--section)">
+    <div class="split rule" style="padding-top: 32px">
+      <p class="label">What I do</p>
+      <ul class="disc">
+        {disciplines.map(([n, h, b]) => (
+          <li>
+            <span class="label">{n}</span>
+            <h2 class="h3">{h}</h2>
+            <p class="body">{b}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="split rule" style="padding-top: 32px">
+      <p class="label">Now</p>
+      <ul class="now">{now.map((x) => <li class="h3">{x}</li>)}</ul>
+    </div>
+
+    <div class="split rule" style="padding-top: 32px">
+      <p class="label">Toolbox</p>
+      <p class="lead" style="color: var(--muted)">{tools.join(" · ")}</p>
+    </div>
+
+    <div class="pair">
+      <figure class="figure reveal">
+        <img class="img" src={u("/images/grass.jpg")} alt="Khiem sitting on the grass on a sunny day" loading="lazy" />
+        <figcaption class="label">Fig. — Off duty</figcaption>
+      </figure>
+      <figure class="figure reveal">
+        <img class="img" src={u("/images/hanoi.jpg")} alt="Khiem sitting by a lake at night, looking at a lit red bridge" loading="lazy" />
+        <figcaption class="label">Fig. — Hoàn Kiếm Lake at night</figcaption>
+      </figure>
+    </div>
+  </section>
+</Base>
