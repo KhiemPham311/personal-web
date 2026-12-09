@@ -331,3 +331,15 @@ em.accent { font-style: normal; color: var(--muted); }
 /* ---------- Video ---------- */
 .video { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 92vh; margin-inline: auto; border-radius: 6px; overflow: hidden; background: #000; }
 .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* ---------- Very wide screens (QHD / 4K) ---------- */
+@media (min-width: 1800px) {
+  .stills { grid-template-columns: repeat(3, 1fr); }
+  .project__media .video, .project__media .lead-img { max-height: 78vh; }
+  .project__media .video { aspect-ratio: 16 / 9; width: min(100%, calc(78vh * 16 / 9)); }
+  .strip { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 75%; }
+  .home-film { max-width: calc(80vh * 16 / 9); }
+  .about-pair { max-width: 66%; }
+  .about-split { grid-template-columns: minmax(0, 30%) minmax(0, 52ch); }
+  .about-split .lead, .about-split .body { font-size: clamp(17px, 0.95vw, 22px); }
+}
