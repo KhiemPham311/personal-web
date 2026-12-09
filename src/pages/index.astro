@@ -76,14 +76,14 @@ const strip = [
       <div class="video reveal">
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${youtubeId(film.data.youtube)}?rel=0`}
-          title={`${film.data.title} by Khiem`}
+          title={`${film.data.title} — trailer`}
           loading="lazy"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           referrerpolicy="strict-origin-when-cross-origin"
           allowfullscreen
         ></iframe>
       </div>
-      <p class="label">{film.data.title}, {film.data.year} · {film.data.role}</p>
+      <p class="label">{film.data.title} — trailer, {film.data.year} · {film.data.role}</p>
     </section>
   )}
 

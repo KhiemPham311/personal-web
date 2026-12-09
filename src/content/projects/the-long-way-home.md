@@ -1,15 +1,15 @@
 ---
-title: Short film
+title: The Long Way Home
 order: 1
-category: Film · Director & cinematographer
+category: Short film · Director & cinematographer
 year: "2026"
-summary: A short film I made with a friend. A simple story, told mostly through images.
+summary: A short film I made with a friend. A simple story, told mostly through images. Watch the trailer.
 role: Director, cinematographer, camera operator, video and sound editor
 tools: DaVinci Resolve
 youtube: https://youtu.be/2AaDpa88SLs
 featured: true
 cover: https://i.ytimg.com/vi/2AaDpa88SLs/maxresdefault.jpg
-coverAlt: A frame from the short film
+coverAlt: A frame from the trailer of The Long Way Home
 ---
 
 ## The idea
