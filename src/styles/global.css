@@ -158,9 +158,13 @@ em.accent { font-family: var(--sans); font-style: italic; color: var(--red); let
 }
 @media (max-width: 809.98px) { .intro { padding-top: 48px; padding-bottom: 40px; } }
 
-.feature__img { height: 92vh; min-height: 420px; border-radius: 0; object-position: 50% 38%; }
-.feature figcaption { padding-inline: var(--gutter); }
-@media (max-width: 809.98px) { .feature__img { height: 78vh; } }
+.hero { display: grid; grid-template-columns: 1fr clamp(260px, 30vw, 560px); gap: clamp(32px, 5vw, 120px); align-items: end; }
+.hero__text { display: flex; flex-direction: column; gap: clamp(24px, 2.4vw, 44px); }
+.hero__photo .img { aspect-ratio: 4 / 5; height: auto; border-radius: 6px; object-position: 50% 40%; }
+@media (max-width: 809.98px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero__photo { max-width: 420px; }
+}
 
 /* Index list */
 .index { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }

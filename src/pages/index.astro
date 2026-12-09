@@ -21,29 +21,25 @@ const strip = [
       <p class="label">Designer · Photographer · Filmmaker</p>
       <p class="label">Prague, CZ — 50.08° N, 14.43° E</p>
     </div>
-    <h1 class="display intro__title">
-      Khiem designs interfaces, photographs the city <em class="accent">after dark</em> and cuts films about the in-between.
-    </h1>
-    <div class="intro__row">
-      <p class="lead intro__lead">
-        I’m a designer and informatics student at VŠE. Right now I’m building Ownhour, my bachelor’s thesis, and taking on my
-        first client work in Prague.
-      </p>
-      <div class="btns">
-        <a class="btn" href={u("/contact")}>Get in touch</a>
-        <a class="btn btn--ghost" href={u("/work")}>See work</a>
+    <div class="hero">
+      <div class="hero__text">
+        <h1 class="display intro__title">
+          Khiem designs interfaces, photographs the city <em class="accent">after dark</em> and cuts films about the in-between.
+        </h1>
+        <p class="lead intro__lead">
+          I’m a designer and informatics student at VŠE. Right now I’m building Ownhour, my bachelor’s thesis, and taking on my
+          first client work in Prague.
+        </p>
+        <div class="btns">
+          <a class="btn" href={u("/contact")}>Get in touch</a>
+          <a class="btn btn--ghost" href={u("/work")}>See work</a>
+        </div>
       </div>
+      <figure class="figure hero__photo">
+        <img class="img" src={u("/images/red-threads.jpg")} alt="Khiem looking up inside an installation of hanging red threads" fetchpriority="high" />
+        <figcaption class="label">Fig. 01 — Looking up, as usual</figcaption>
+      </figure>
     </div>
-  </section>
-
-  <section class="bleed">
-    <figure class="figure feature reveal">
-      <img class="img feature__img" src={u("/images/red-threads.jpg")} alt="Khiem looking up inside an installation of hanging red threads" fetchpriority="high" />
-      <figcaption class="row-between">
-        <span class="label">Fig. 01 — Looking up, as usual</span>
-        <span class="label">Pham Gia Khiem</span>
-      </figcaption>
-    </figure>
   </section>
 
   <section class="wrap section stack" style="gap: 32px">
