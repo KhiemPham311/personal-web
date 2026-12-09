@@ -309,3 +309,7 @@ em.accent { font-family: var(--sans); font-style: italic; color: var(--red); let
   * { transition-duration: 0.01ms !important; }
 }
 .no-js .reveal { opacity: 1; transform: none; }
+
+/* ---------- Video ---------- */
+.video { position: relative; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: #000; }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }

@@ -14,6 +14,8 @@ const projects = defineCollection({
     tools: z.string(),
     cover: z.string(),
     coverAlt: z.string(),
+    // YouTube video ID or link, shown as a player on the project page
+    youtube: z.string().optional(),
     images: z.array(z.object({ src: z.string(), alt: z.string() })).default([]),
     draft: z.boolean().default(false),
   }),

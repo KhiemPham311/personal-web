@@ -29,7 +29,7 @@ npm run build     # production build into dist/
 3. Write the story below the `---` in Markdown (`## Heading`, paragraphs, links).
 4. Commit and push. Cloudflare redeploys the site automatically.
 
-`order` sets the position in lists. `draft: true` hides a project.
+`order` sets the position in lists. `draft: true` hides a project. Add `youtube: https://youtu.be/…` to show a video player on the project page.
 
 ## Hosting (GitHub Pages, free)
 

@@ -15,6 +15,7 @@ export async function getStaticPaths() {
 const { project, next } = Astro.props;
 const { data } = project;
 const { Content } = await render(project);
+const ytId = data.youtube?.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/)?.[1] ?? data.youtube;
 ---
 
 <Base title={`${data.title} · Pham Gia Khiem`} description={data.summary} image={data.cover}>
@@ -33,6 +34,21 @@ const { Content } = await render(project);
   <section class="wrap wrap--wide">
     <img class="img cover" src={u(data.cover)} alt={data.coverAlt} fetchpriority="high" />
   </section>
+
+  {ytId && (
+    <section class="wrap wrap--wide" style="padding-top: 16px">
+      <div class="video">
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${ytId}?rel=0`}
+          title={`${data.title} — video`}
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </section>
+  )}
 
   <section class="wrap split" style="padding-block: 96px 72px">
     <p class="label">The story</p>
