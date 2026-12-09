@@ -23,7 +23,7 @@ const ytId = youtubeId(data.youtube);
     <a class="label link" style="color: var(--paper); align-self: flex-start" href={u("/work")}>Back to work</a>
     <p class="label label--red">{data.category}</p>
     <h1 class="display">{data.title}</h1>
-    <p class="lead" style="max-width: 720px">{data.summary}</p>
+    <p class="lead" style="max-width: 46ch">{data.summary}</p>
     <dl class="meta-grid rule" style="margin: 0">
       <div class="stack" style="gap: 8px"><dt class="label">Role</dt><dd class="body" style="margin: 0">{data.role}</dd></div>
       <div class="stack" style="gap: 8px"><dt class="label">Tools</dt><dd class="body" style="margin: 0">{data.tools}</dd></div>
@@ -31,12 +31,14 @@ const ytId = youtubeId(data.youtube);
     </dl>
   </section>
 
-  <section class="wrap wrap--wide">
-    <img class="img cover" src={u(data.cover)} alt={data.coverAlt} fetchpriority="high" />
-  </section>
+  {!ytId && (
+    <section class="bleed">
+      <img class="img cover" src={u(data.cover)} alt={data.coverAlt} fetchpriority="high" />
+    </section>
+  )}
 
   {ytId && (
-    <section class="wrap wrap--wide" style="padding-top: 16px">
+    <section class="wrap" style="padding-top: 16px">
       <div class="video">
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${ytId}?rel=0`}

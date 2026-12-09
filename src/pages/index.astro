@@ -36,12 +36,12 @@ const strip = [
     </div>
   </section>
 
-  <section class="wrap wrap--wide">
-    <figure class="figure reveal">
-      <img class="img feature__img" src={u("/images/theatre-tram.jpg")} alt="A red tram blurs past the lit National Theatre at night" fetchpriority="high" />
+  <section class="bleed">
+    <figure class="figure feature reveal">
+      <img class="img feature__img" src={u("/images/red-threads.jpg")} alt="Khiem looking up inside an installation of hanging red threads" fetchpriority="high" />
       <figcaption class="row-between">
-        <span class="label">Fig. 01 — Prague, after dark</span>
-        <span class="label">Shot by Khiem</span>
+        <span class="label">Fig. 01 — Looking up, as usual</span>
+        <span class="label">Pham Gia Khiem</span>
       </figcaption>
     </figure>
   </section>
@@ -68,7 +68,7 @@ const strip = [
   </section>
 
   {film && (
-    <section class="wrap wrap--wide stack" style="gap: 20px; padding-bottom: var(--section)">
+    <section class="wrap stack" style="gap: 20px; padding-bottom: var(--section)">
       <div class="wrap row-between" style="padding: 0">
         <h2 class="h2">Featured <em class="accent">film</em></h2>
         <a class="label link" style="color: var(--paper)" href={u(`/work/${film.id}`)}>About this project</a>
@@ -94,7 +94,7 @@ const strip = [
         I like projects where I do the whole thing: understand the problem, <em class="accent">design it, build it</em> and film
         the story of it.
       </h2>
-      <p class="body" style="max-width: 560px">
+      <p class="body" style="max-width: 44ch">
         School taught me the informatics side. The camera taught me patience and framing. Most of my work sits somewhere
         between the two.
       </p>
