@@ -31,18 +31,17 @@ npm run build     # production build into dist/
 
 `order` sets the position in lists. `draft: true` hides a project.
 
-## Hosting (Cloudflare Pages, free)
+## Hosting (GitHub Pages, free)
 
-Cloudflare Pages builds the site from this repo and redeploys on every push to `main`.
+Every push to `main` builds the site and publishes it with GitHub Pages (`.github/workflows/deploy.yml`).
 
-- Build command: `npm run build`
-- Output folder: `dist`
-- Node version: set by `.node-version`
-- If the project is a Cloudflare **Worker** (not Pages): deploy command `npx wrangler deploy`. `wrangler.jsonc` tells it to serve `dist`.
+1. **Pages on:** Settings → Pages → Source: **GitHub Actions**. (GitHub Pages needs a public repo, or GitHub Pro for a private one, which is free for students via the GitHub Student Developer Pack.)
+2. **Images:** Actions → *Import images from Framer* → *Run workflow*, once. It commits the photos and redeploys.
+3. **Address:** `https://khiempham311.github.io/personal-web/`
 
-**Images:** run Actions → *Import images from Framer* → *Run workflow* once. It downloads the photos into `public/images` and commits them, which triggers a new Cloudflare build.
+### Custom domain (later)
 
-**Custom domain (later):** Cloudflare Pages project → Custom domains → Set up a custom domain. Then add `SITE=https://your-domain` under Settings → Variables and secrets and redeploy, so share previews use the new address.
+Settings → Pages → Custom domain → enter your domain → Save. At your registrar add four `A` records on `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`, and a `CNAME` record `www` → `khiempham311.github.io`. Tick *Enforce HTTPS*, then re-run the *Deploy to GitHub Pages* workflow so the site builds for the new address.
 
 ## Placeholders to replace
 
