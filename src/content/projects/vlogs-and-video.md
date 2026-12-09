@@ -9,10 +9,10 @@ tools: Sony a7C II, DJI Mic Mini, DaVinci Resolve
 cover: /images/resolve.jpg
 coverAlt: A vlog edit open in DaVinci Resolve on a laptop in a café
 images:
-  - src: /images/cafe.jpg
-    alt: Warm hanging lights over a busy café bar at night
-  - src: /images/ska.jpg
-    alt: A man sits behind a café window under a glowing SKA sign
+  - src: /images/coffee.jpg
+    alt: A cup of coffee on a café table with a soft, blurred background
+  - src: /images/cafe-crowd.jpg
+    alt: People reading and talking in a large café hall at night
 ---
 
 ## What I make

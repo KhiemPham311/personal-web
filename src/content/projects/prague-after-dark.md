@@ -7,12 +7,12 @@ summary: An ongoing series of tram stops, rainy streets and lit windows around P
 role: Photography, editing
 tools: Canon M200, iPhone, Sony a7C II
 cover: /images/theatre-tram.jpg
-coverAlt: A red tram blurs past a lit historic building at night
+coverAlt: A red tram blurs past the lit National Theatre at night
 images:
-  - src: /images/umbrella.jpg
-    alt: A woman with a pink umbrella crosses a rainy street under an arched bridge
-  - src: /images/tram-stop.jpg
-    alt: People step off a red and white tram onto the pavement
+  - src: /images/kfc-night.jpg
+    alt: Two people walk towards a glowing window on a wet cobbled street at night
+  - src: /images/fog.jpg
+    alt: Orange and white street lamps glowing in thick fog
 ---
 
 ## Why this series

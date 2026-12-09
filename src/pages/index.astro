@@ -5,9 +5,9 @@ import { getProjects, pad } from "../lib/projects";
 
 const projects = await getProjects();
 const strip = [
-  { src: "/images/umbrella.jpg", alt: "A woman with a pink umbrella crosses a rainy street under an arched bridge", caption: "Fig. 02 — Rain" },
-  { src: "/images/ska.jpg", alt: "A man sits behind a café window under a glowing SKA sign", caption: "Fig. 03 — Neon" },
-  { src: "/images/tram-stop.jpg", alt: "People step off a red and white tram onto the pavement", caption: "Fig. 04 — Rush hour" },
+  { src: "/images/fog.jpg", alt: "Orange and white street lamps glowing in thick fog", caption: "Fig. 02 — Fog" },
+  { src: "/images/kfc-night.jpg", alt: "Two people walk towards a glowing window on a wet cobbled street at night", caption: "Fig. 03 — Plzeňská, late" },
+  { src: "/images/ska.jpg", alt: "A man sits behind a café window under a glowing SKA sign", caption: "Fig. 04 — Neon" },
 ];
 ---
 
@@ -37,7 +37,7 @@ const strip = [
 
   <section class="wrap wrap--wide">
     <figure class="figure reveal">
-      <img class="img feature__img" src={u("/images/theatre-tram.jpg")} alt="A red tram blurs past a lit historic building at night" fetchpriority="high" />
+      <img class="img feature__img" src={u("/images/theatre-tram.jpg")} alt="A red tram blurs past the lit National Theatre at night" fetchpriority="high" />
       <figcaption class="row-between">
         <span class="label">Fig. 01 — Prague, after dark</span>
         <span class="label">Shot by Khiem</span>
