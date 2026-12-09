@@ -2,12 +2,12 @@ name: Import images from Framer
 
 # Run once by hand: Actions tab → "Import images from Framer" → Run workflow.
 # Downloads the photos into public/images and commits them to the repo.
+# Cloudflare Pages then rebuilds the site automatically.
 on:
   workflow_dispatch:
 
 permissions:
   contents: write
-  actions: write
 
 jobs:
   import:
@@ -27,7 +27,3 @@ jobs:
             git commit -m "Add site images"
             git push
           fi
-      - name: Redeploy the site
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run deploy.yml --ref main

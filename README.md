@@ -27,20 +27,21 @@ npm run build     # production build into dist/
 1. Put its images into `public/images/`.
 2. Copy an existing file in `src/content/projects/`, rename it (the file name becomes the URL, e.g. `my-project.md` → `/work/my-project`) and change the fields at the top.
 3. Write the story below the `---` in Markdown (`## Heading`, paragraphs, links).
-4. Commit and push. The site redeploys automatically.
+4. Commit and push. Cloudflare redeploys the site automatically.
 
 `order` sets the position in lists. `draft: true` hides a project.
 
-## First-time setup
+## Hosting (Cloudflare Pages, free)
 
-1. **Images:** Actions → *Import images from Framer* → *Run workflow*. It downloads the photos into `public/images`, commits them and redeploys. Run it once.
-2. **GitHub Pages:** Settings → Pages → Source: **GitHub Actions**. Every push to `main` deploys the site.
+Cloudflare Pages builds the site from this repo and redeploys on every push to `main`.
 
-### Custom domain
+- Build command: `npm run build`
+- Output folder: `dist`
+- Node version: set by `.node-version`
 
-GitHub Pages: Settings → Pages → Custom domain → enter e.g. `khiempham.cz`, then add the DNS records GitHub shows you at your domain registrar (an `A`/`AAAA` set for the root domain or a `CNAME` for `www`). Tick *Enforce HTTPS* once it’s available.
+**Images:** run Actions → *Import images from Framer* → *Run workflow* once. It downloads the photos into `public/images` and commits them, which triggers a new Cloudflare build.
 
-Alternative: [Cloudflare Pages](https://pages.cloudflare.com) also hosts it for free. Connect the repo, build command `npm run build`, output folder `dist`.
+**Custom domain (later):** Cloudflare Pages project → Custom domains → Set up a custom domain. Then add `SITE=https://your-domain` under Settings → Variables and secrets and redeploy, so share previews use the new address.
 
 ## Placeholders to replace
 
