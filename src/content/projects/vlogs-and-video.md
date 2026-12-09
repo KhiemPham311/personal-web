@@ -26,4 +26,4 @@ I shoot in S-Log3 on a Sony a7C II and grade in DaVinci Resolve on a MacBook. Au
 
 ## What’s next
 
-I’m starting to take on my first client shoots in Prague: short brand videos, events and social content. You can watch the vlogs on [my YouTube channel](https://www.youtube.com/@PhamGK311).
+I’m starting to take on my first client shoots in Prague: short brand videos, events and social content. You can watch the vlogs on [my YouTube channel](https://www.youtube.com/@MadebyKhiem).

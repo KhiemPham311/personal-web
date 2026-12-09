@@ -11,7 +11,7 @@ export const site = {
   email: "pham.giakhiem311@gmail.com",
   socials: [
     { label: "Instagram", href: "https://www.instagram.com/_phamgiakhiem_/" },
-    { label: "YouTube", href: "https://www.youtube.com/@PhamGK311" },
+    { label: "YouTube", href: "https://www.youtube.com/@MadebyKhiem" },
     { label: "Facebook", href: "https://www.facebook.com/michal.pham.378" },
   ],
   nav: [
