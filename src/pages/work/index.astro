@@ -21,7 +21,13 @@ const projects = await getProjects();
       {projects.map((p) => (
         <li class="reveal">
           <a class="still" href={u(`/work/${p.id}`)}>
-            <div class="still__media"><img class="img" src={u(p.data.cover)} alt={p.data.coverAlt} loading="lazy" /></div>
+            <div class="still__media">
+              {p.data.preview ? (
+                <video class="img" src={u(p.data.preview)} poster={u(p.data.cover)} muted loop playsinline preload="none" aria-label={p.data.coverAlt} data-preview></video>
+              ) : (
+                <img class="img" src={u(p.data.cover)} alt={p.data.coverAlt} loading="lazy" />
+              )}
+            </div>
             <div class="still__meta">
               <span class="still__title">{p.data.title}</span>
               <span class="label">[{p.data.year}]</span>

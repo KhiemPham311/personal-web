@@ -296,6 +296,8 @@ em.accent { font-style: normal; color: var(--muted); }
 
 .pair { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(10px, 1.2vw, 24px); }
 .pair .img { aspect-ratio: 4 / 5; height: auto; }
+.pair--wide .img { aspect-ratio: 16 / 9; }
+.still__media video.img { display: block; object-fit: cover; }
 @media (max-width: 809.98px) { .pair { grid-template-columns: 1fr; } }
 
 .next { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding-top: 32px; text-decoration: none; }

@@ -1,13 +1,14 @@
 ---
 title: Vlogs & cinematic video
-order: 6
+order: 1
 category: Video
 year: Ongoing
 summary: Cinematic vlogs for my YouTube channel, shot, cut and graded by me.
 role: Shooting, editing, colour grading
 tools: Sony a7C II, DJI Mic Mini, DaVinci Resolve
-cover: /images/resolve.jpg
-coverAlt: A vlog edit open in DaVinci Resolve on a laptop in a café
+cover: /images/vlogs-cover.jpg
+preview: /video/vlogs-preview.mp4
+coverAlt: Khiem editing at his desk at night, code and a timeline on the monitor
 images:
   - src: /images/coffee.jpg
     alt: A cup of coffee on a café table with a soft, blurred background

@@ -1,14 +1,24 @@
 ---
 title: Vilgain — spec ad
-order: 2
+order: 3
 category: Video · Spec commercial
 year: "2026"
 summary: An unofficial cinematic ad for Vilgain that I made as part of an application for a video editor role. Not commissioned by the brand.
 role: Concept, shooting, editing, colour grading
 tools: DaVinci Resolve
 youtube: https://youtu.be/VB_mOtPW8AI
-cover: https://i.ytimg.com/vi/VB_mOtPW8AI/maxresdefault.jpg
+cover: /images/vil-cover.jpg
+preview: /video/vilgain-preview.mp4
 coverAlt: A frame from the Vilgain spec ad
+images:
+  - src: /images/vil-3.jpg
+    alt: Khiem wakes up in bed and checks his phone
+  - src: /images/vil-22.jpg
+    alt: Walking past the stairs into the kitchen in the morning
+  - src: /images/vil-38.jpg
+    alt: Eating breakfast at the kitchen counter next to a Vilgain tub
+  - src: /images/vil-40.jpg
+    alt: A hand holds a phone showing 7:15 on the lock screen
 ---
 
 ## Why I made it

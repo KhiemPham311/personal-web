@@ -12,6 +12,7 @@ coverAlt: A bowl of Vietnamese noodle soup with herbs
 images:
   - src: /images/lotus-2.jpg
     alt: A bowl of noodle soup on a red table
+draft: true
 ---
 
 ## The brief

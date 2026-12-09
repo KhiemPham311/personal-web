@@ -17,7 +17,8 @@ const projects = defineCollection({
     // YouTube video ID or link, shown as a player on the project page
     youtube: z.string().optional(),
     // Show this project's video as the featured film on the home page
-    featured: z.boolean().default(false),
+    preview: z.string().optional().describe("Short silent looping clip shown instead of the cover in the work grid"),
+      featured: z.boolean().default(false),
     images: z.array(z.object({ src: z.string(), alt: z.string() })).default([]),
     draft: z.boolean().default(false),
   }),

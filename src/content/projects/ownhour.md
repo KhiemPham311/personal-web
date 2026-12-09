@@ -1,17 +1,18 @@
 ---
 title: Ownhour
-order: 3
+order: 4
 category: UX/UI design · Bachelor’s thesis
 year: "2026"
 summary: A self-help iPhone app that adds a short pause before you open the apps that eat your time. My bachelor’s thesis at VŠE.
 role: Research, UX/UI design, prototyping, testing
 tools: Figma, FigJam, iOS Shortcuts
-# Placeholder stock photo. Replace with screens from the Figma prototype.
 cover: /images/ownhour-cover.jpg
-coverAlt: A hand holding an iPhone
+coverAlt: Three Ownhour screens from the Figma prototype - home with a daily limit, a breathing pause before Instagram and a weekly overview
 images:
   - src: /images/ownhour-2.jpg
-    alt: A hand holding an iPhone above a desk
+    alt: Ownhour weekly overview showing days within the limit and app openings per day
+  - src: /images/ownhour-3.jpg
+    alt: Ownhour focus block screen counting down 32 minutes until Instagram and TikTok unlock
 ---
 
 ## The problem

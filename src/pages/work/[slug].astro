@@ -62,7 +62,7 @@ const ytId = youtubeId(data.youtube);
         <img class="img lead-img" src={u(data.cover)} alt={data.coverAlt} fetchpriority="high" />
       )}
       {data.images.length > 0 && (
-        <div class="pair">
+        <div class={ytId ? "pair pair--wide" : "pair"}>
           {data.images.map((img) => <img class="img reveal" src={u(img.src)} alt={img.alt} loading="lazy" />)}
         </div>
       )}
