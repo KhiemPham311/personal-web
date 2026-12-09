@@ -31,8 +31,8 @@ const strip = [
           first client work in Prague.
         </p>
         <div class="btns">
-          <a class="btn" href={u("/contact")}>Get in touch</a>
-          <a class="btn btn--ghost" href={u("/work")}>See work</a>
+          <a class="btn" href={u("/contact")}>○ Get in touch</a>
+          <a class="btn btn--ghost" href={u("/work")}>▷ See work</a>
         </div>
       </div>
       <figure class="figure hero__photo">
@@ -42,31 +42,31 @@ const strip = [
     </div>
   </section>
 
-  <section class="wrap section stack" style="gap: 32px">
+  <section class="wrap section stack" style="gap: clamp(24px, 2.4vw, 44px)">
     <div class="row-between">
-      <h2 class="h2">Selected <em class="accent">work</em></h2>
-      <p class="label">Index ({pad(projects.length)})</p>
+      <h2 class="h2">Selected Work<span class="count">[{pad(projects.length)}]</span></h2>
+      <a class="label link" style="color: var(--paper)" href={u("/work")}>All projects</a>
     </div>
-    <ul class="index">
+    <ul class="stills">
       {projects.map((p) => (
-        <li class="index__item">
-          <a href={u(`/work/${p.id}`)}>
-            <span class="label">{pad(p.data.order)}</span>
-            <span class="h3 index__title">{p.data.title}</span>
-            <span class="label index__cat">{p.data.category}</span>
-            <span class="label index__year">{p.data.year}</span>
-            <img class="img index__thumb" src={u(p.data.cover)} alt="" loading="lazy" />
+        <li class="reveal">
+          <a class="still" href={u(`/work/${p.id}`)}>
+            <div class="still__media"><img class="img" src={u(p.data.cover)} alt={p.data.coverAlt} loading="lazy" /></div>
+            <div class="still__meta">
+              <span class="still__title">{p.data.title}</span>
+              <span class="label">[{p.data.year}]</span>
+              <span class="label still__cat">{p.data.category}</span>
+            </div>
           </a>
         </li>
       ))}
     </ul>
-    <div><a class="btn btn--ghost" href={u("/work")}>All projects</a></div>
   </section>
 
   {film && (
     <section class="wrap stack" style="gap: 20px; padding-bottom: var(--section)">
       <div class="wrap row-between" style="padding: 0">
-        <h2 class="h2">Featured <em class="accent">film</em></h2>
+        <h2 class="h2">Featured film</h2>
         <a class="label link" style="color: var(--paper)" href={u(`/work/${film.id}`)}>About this project</a>
       </div>
       <div class="video reveal">

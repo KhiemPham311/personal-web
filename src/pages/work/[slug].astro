@@ -19,53 +19,57 @@ const ytId = youtubeId(data.youtube);
 ---
 
 <Base title={`${data.title} · Pham Gia Khiem`} description={data.summary} image={data.cover}>
-  <section class="wrap stack" style="gap: 28px; padding-top: 64px; padding-bottom: 48px">
-    <a class="label link" style="color: var(--paper); align-self: flex-start" href={u("/work")}>Back to work</a>
-    <p class="label label--red">{data.category}</p>
-    <h1 class="display">{data.title}</h1>
-    <p class="lead" style="max-width: 46ch">{data.summary}</p>
-    <dl class="meta-grid rule" style="margin: 0">
-      <div class="stack" style="gap: 8px"><dt class="label">Role</dt><dd class="body" style="margin: 0">{data.role}</dd></div>
-      <div class="stack" style="gap: 8px"><dt class="label">Tools</dt><dd class="body" style="margin: 0">{data.tools}</dd></div>
-      <div class="stack" style="gap: 8px"><dt class="label">Year</dt><dd class="body" style="margin: 0">{data.year}</dd></div>
-    </dl>
-  </section>
-
-  {!ytId && (
-    <section class="bleed">
-      <img class="img cover" src={u(data.cover)} alt={data.coverAlt} fetchpriority="high" />
-    </section>
-  )}
-
-  {ytId && (
-    <section class="wrap" style="padding-top: 16px">
-      <div class="video">
-        <iframe
-          src={`https://www.youtube-nocookie.com/embed/${ytId}?rel=0`}
-          title={`${data.title} — video`}
-          loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen
-        ></iframe>
+  <div class="wrap project">
+    <aside class="project__side">
+      <a class="label project__back" href={u("/work")}>← All work</a>
+      <div class="stack" style="gap: 8px">
+        <h1 class="project__title">{data.title}</h1>
+        <p class="project__sub">{data.summary}</p>
+        <p class="label">[{data.year}]</p>
       </div>
-    </section>
-  )}
-
-  <section class="wrap split" style="padding-block: 96px 72px">
-    <p class="label">The story</p>
-    <article class="prose"><Content /></article>
-  </section>
-
-  {data.images.length > 0 && (
-    <section class="wrap" style="padding-bottom: 96px">
-      <div class="pair">
-        {data.images.map((img) => <img class="img reveal" src={u(img.src)} alt={img.alt} loading="lazy" />)}
+      <dl class="facts">
+        <div><dt class="label">Type</dt><dd>{data.category}</dd></div>
+        <div><dt class="label">Tools</dt><dd>{data.tools}</dd></div>
+        <div class="wide"><dt class="label">Role</dt><dd>{data.role}</dd></div>
+      </dl>
+      <div>
+        <details class="acc" open>
+          <summary class="label" style="color: var(--paper)">Description</summary>
+          <div class="acc__body prose"><Content /></div>
+        </details>
+        <details class="acc">
+          <summary class="label" style="color: var(--paper)">Next project</summary>
+          <div class="acc__body">
+            <a class="link" href={u(`/work/${next.id}`)}>{next.data.title}</a>
+            <p class="label" style="margin-top: 6px">{next.data.category}</p>
+          </div>
+        </details>
       </div>
-    </section>
-  )}
+    </aside>
 
-  <section class="wrap" style="padding-bottom: var(--section)">
+    <div class="project__media">
+      {ytId ? (
+        <div class="video">
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${ytId}?rel=0`}
+            title={`${data.title} — video`}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+      ) : (
+        <img class="img lead-img" src={u(data.cover)} alt={data.coverAlt} fetchpriority="high" />
+      )}
+      {data.images.length > 0 && (
+        <div class="pair">
+          {data.images.map((img) => <img class="img reveal" src={u(img.src)} alt={img.alt} loading="lazy" />)}
+        </div>
+      )}
+    </div>
+  </div>
+
+  <section class="wrap next-wrap">
     <a class="next rule" href={u(`/work/${next.id}`)}>
       <span class="stack" style="gap: 12px">
         <span class="label">Next project</span>

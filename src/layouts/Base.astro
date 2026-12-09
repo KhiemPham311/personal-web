@@ -11,6 +11,7 @@ const { title, description, image = "/images/theatre-tram.jpg" } = Astro.props;
 const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ""), "") || "/";
 const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
 const ogImage = new URL(u(image), Astro.site).toString();
+const marks: Record<string, string> = { "/work": "▷", "/about": "□", "/gallery": "◇", "/contact": "○" };
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 ---
 
@@ -33,11 +34,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&family=Geist:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&family=Geist:wght@400;500&display=swap"
     />
     <script is:inline>document.documentElement.classList.remove("no-js");</script>
   </head>
-  <body>
+  <body id="top">
     <header class="nav" data-open="false">
       <div class="nav__row">
         <a class="nav__logo" href={u("/")}>{site.name}</a>
@@ -46,7 +47,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
             {site.nav.map((item) => (
               <li>
                 <a class="label" href={u(item.href)} aria-current={isCurrent(item.href) ? "page" : undefined}>
-                  {item.label}
+                  <span aria-hidden="true">{marks[item.href]}</span>{item.label}
                 </a>
               </li>
             ))}
@@ -69,18 +70,42 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 
     <footer class="footer">
       <div class="wrap footer__inner">
-        <div class="footer__top">
-          <p class="label label--red">Contact</p>
-          <p class="display footer__title">Have a project, a shoot or an idea? <em class="accent">Let’s talk.</em></p>
-          <a class="link footer__mail" href={`mailto:${site.email}`}>{site.email}</a>
+        <div class="footer__cta">
+          <p class="label">Get in touch</p>
+          <p class="h2">Have a project, a shoot or an idea? <em class="accent">Let’s talk.</em></p>
         </div>
-        <div class="footer__bottom rule">
-          <p class="label">© {new Date().getFullYear()} {site.name} · Prague</p>
-          <ul class="footer__socials">
-            {site.socials.map((s) => (
-              <li><a class="label" href={s.href} target="_blank" rel="noopener">{s.label}</a></li>
-            ))}
-          </ul>
+        <div class="footer__cols">
+          <div>
+            <p class="label">Menu</p>
+            <ul>
+              <li><a href={u("/")}>Home</a></li>
+              {site.nav.map((item) => <li><a href={u(item.href)}>{item.label}</a></li>)}
+            </ul>
+          </div>
+          <div>
+            <p class="label">Socials</p>
+            <ul>
+              {site.socials.map((s) => (
+                <li><a href={s.href} target="_blank" rel="noopener">{s.label} ↗</a></li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p class="label">Email</p>
+            <ul><li><a href={`mailto:${site.email}`}>{site.email}</a></li></ul>
+          </div>
+          <div>
+            <p class="label">Prague, CZ</p>
+            <ul><li><time class="clock" data-clock>--:--</time> local time</li></ul>
+          </div>
+        </div>
+        <div class="stack" style="gap: 20px">
+          <p class="label" style="color: var(--paper)">Designer + Photographer + Filmmaker</p>
+          <p class="footer__name" aria-hidden="true">Pham Gia Khiem</p>
+          <div class="footer__bottom">
+            <p class="label">© {new Date().getFullYear()} {site.name}</p>
+            <a class="label" style="text-decoration: none" href="#top">Back to top ↑</a>
+          </div>
         </div>
       </div>
     </footer>
@@ -95,6 +120,15 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
         toggle.setAttribute("aria-expanded", String(open));
         toggle.textContent = open ? "Close" : "Menu";
       });
+
+      // Local Prague time in the footer
+      const clocks = document.querySelectorAll<HTMLElement>("[data-clock]");
+      const tick = () => {
+        const t = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Prague" }).format(new Date());
+        clocks.forEach((c) => (c.textContent = t));
+      };
+      tick();
+      setInterval(tick, 20000);
 
       // Fade sections in as they scroll into view
       const items = document.querySelectorAll(".reveal");
