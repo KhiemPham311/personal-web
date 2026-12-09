@@ -22,16 +22,32 @@ const strip = [
       <source src={u("/video/hero.mp4")} type="video/mp4" />
     </video>
     <div class="reel__shade"></div>
+    <div class="reel__frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="wrap reel__top">
+      <p class="label"><span class="reel__rec">●</span> Rec <span class="reel__tc" data-timecode>00:00:00:00</span></p>
+      <p class="label reel__where">Prague, CZ · <time data-clock>--:--</time> · 50.08° N, 14.43° E</p>
+    </div>
     <div class="wrap reel__text">
-      <h1 class="reel__roles"><span>Designer</span><span>Photographer</span><span>Filmmaker</span></h1>
+      <div class="reel__row">
+        <h1 class="reel__roles"><span>Designer</span><span>Photographer</span><span>Filmmaker</span></h1>
+        <nav class="reel__index" aria-label="Latest projects">
+          <p class="label">Latest work</p>
+          <ol>
+            {projects.slice(0, 4).map((p) => (
+              <li><a href={u(`/work/${p.id}`)}><span class="label">{pad(p.data.order)}</span>{p.data.title}</a></li>
+            ))}
+          </ol>
+        </nav>
+      </div>
       <div class="reel__meta">
         <p class="label">Pham Gia Khiem — Prague, CZ</p>
+        <a class="label reel__scroll" href="#intro">Scroll ↓</a>
         <button class="label reel__toggle" type="button" aria-label="Pause the background video">❚❚ Pause</button>
       </div>
     </div>
   </section>
 
-  <section class="wrap stack intro">
+  <section class="wrap stack intro" id="intro">
     <div class="row-between">
       <p class="label">Designer · Photographer · Filmmaker</p>
       <p class="label">Prague, CZ — 50.08° N, 14.43° E</p>
@@ -138,5 +154,15 @@ const strip = [
     video?.addEventListener("pause", setLabel);
     btn?.addEventListener("click", () => (video?.paused ? video.play() : video?.pause()));
     setLabel();
+    const tc = document.querySelector<HTMLElement>("[data-timecode]");
+    const two = (n: number) => String(Math.floor(n)).padStart(2, "0");
+    const tickTc = () => {
+      if (video && tc) {
+        const t = video.currentTime;
+        tc.textContent = `00:${two(t / 60)}:${two(t % 60)}:${two((t % 1) * 24)}`;
+      }
+      requestAnimationFrame(tickTc);
+    };
+    tickTc();
   </script>
 </Base>
