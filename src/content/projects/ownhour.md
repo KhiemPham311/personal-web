@@ -1,6 +1,6 @@
 ---
 title: Ownhour
-order: 1
+order: 2
 category: UX/UI design · Bachelor’s thesis
 year: "2026"
 summary: A self-help iPhone app that adds a short pause before you open the apps that eat your time. My bachelor’s thesis at VŠE.
