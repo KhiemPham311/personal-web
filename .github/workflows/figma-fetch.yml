@@ -1,0 +1,28 @@
+name: Fetch Figma screens
+on:
+  push:
+    branches: [main]
+    paths: [scripts/figma-fetch.txt]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download screens
+        run: |
+          mkdir -p design/figma
+          while read -r name url; do
+            [ -z "$name" ] && continue
+            curl -fsSL -o "design/figma/$name" "$url"
+          done < scripts/figma-fetch.txt
+          ls -la design/figma
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add design/figma
+          git commit -m "Add Ownhour screens from Figma" || exit 0
+          git push

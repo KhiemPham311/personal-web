@@ -1,0 +1,4 @@
+ownhour-home.png https://www.figma.com/api/mcp/asset/1e0c8041-70f0-4151-9160-13370d25c0c4.png
+ownhour-pause.png https://www.figma.com/api/mcp/asset/30f94bb5-ae74-4935-9df7-aa70ffd799dd.png
+ownhour-week.png https://www.figma.com/api/mcp/asset/1ac58537-0281-4857-bb2b-54073904b90d.png
+ownhour-focus.png https://www.figma.com/api/mcp/asset/8cc9cf6a-1b0f-45f8-b273-c62aeb4ade83.png
