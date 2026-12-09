@@ -38,6 +38,7 @@ Cloudflare Pages builds the site from this repo and redeploys on every push to `
 - Build command: `npm run build`
 - Output folder: `dist`
 - Node version: set by `.node-version`
+- If the project is a Cloudflare **Worker** (not Pages): deploy command `npx wrangler deploy`. `wrangler.jsonc` tells it to serve `dist`.
 
 **Images:** run Actions → *Import images from Framer* → *Run workflow* once. It downloads the photos into `public/images` and commits them, which triggers a new Cloudflare build.
 
