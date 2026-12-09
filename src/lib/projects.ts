@@ -6,3 +6,6 @@ export async function getProjects() {
 }
 
 export const pad = (n: number) => String(n).padStart(2, "0");
+
+// Extracts the 11-character YouTube ID from a link (or returns the ID as-is).
+export const youtubeId = (v?: string) => v?.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/)?.[1] ?? v;

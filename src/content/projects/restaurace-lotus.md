@@ -1,6 +1,6 @@
 ---
 title: Restaurace Lotus
-order: 3
+order: 4
 category: Web design · Framer
 year: "2026"
 summary: A new website for Restaurace Lotus (Hồ Sen Quán), a Vietnamese restaurant in Praha 4 – Libuš, with the whole menu in a CMS.

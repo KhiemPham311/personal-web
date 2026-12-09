@@ -1,10 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
 import { u } from "../lib/url";
-import { getProjects, pad } from "../lib/projects";
+import { getProjects, pad, youtubeId } from "../lib/projects";
 
 const projects = await getProjects();
-const film = projects.find((p) => p.id === "vilgain-spec-ad");
+const film = projects.find((p) => p.data.featured && p.data.youtube);
 const strip = [
   { src: "/images/fog.jpg", alt: "Orange and white street lamps glowing in thick fog", caption: "Fig. 02 — Fog" },
   { src: "/images/kfc-night.jpg", alt: "Two people walk towards a glowing window on a wet cobbled street at night", caption: "Fig. 03 — Plzeňská, late" },
@@ -75,15 +75,15 @@ const strip = [
       </div>
       <div class="video reveal">
         <iframe
-          src="https://www.youtube-nocookie.com/embed/VB_mOtPW8AI?rel=0"
-          title="Vilgain spec ad by Khiem"
+          src={`https://www.youtube-nocookie.com/embed/${youtubeId(film.data.youtube)}?rel=0`}
+          title={`${film.data.title} by Khiem`}
           loading="lazy"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           referrerpolicy="strict-origin-when-cross-origin"
           allowfullscreen
         ></iframe>
       </div>
-      <p class="label">Vilgain — spec ad, 2026 · Concept, shooting, edit and grade by Khiem · Not affiliated with Vilgain</p>
+      <p class="label">{film.data.title}, {film.data.year} · {film.data.role}</p>
     </section>
   )}
 
