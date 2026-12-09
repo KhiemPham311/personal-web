@@ -5,7 +5,7 @@ category: UX/UI design · Bachelor’s thesis
 year: "2026"
 summary: A self-help iPhone app that adds a short pause before you open the apps that eat your time. My bachelor’s thesis at VŠE.
 role: Research, UX/UI design, prototyping, testing
-tools: Figma, FigJam, iOS Shortcuts
+tools: Figma, FigJam
 cover: /images/ownhour-cover.jpg
 coverAlt: Three Ownhour screens from the Figma prototype - home with a daily limit, a breathing pause before Instagram and a weekly overview
 images:
